@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Summer Game</title>
+
+    <style>
+
+        body{
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #canvas{
+            width: 500px;
+            height: 500px;
+            border: 2px solid black;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        /* buttons for mobile devices */
+        .btnContainer{
+            width: 200px;
+            height: 240px;
+            /* border: 3px solid black; */
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%);
+        }
+        .btnMove{
+            width: 60px;
+            height: 70px;
+            border-radius: 10%;
+            background-color: rgb(181, 232, 255);
+            cursor: pointer;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid navy;
+        }
+        #btnUp{
+            position: absolute;
+            /* top: 50%; */
+            left: 50%;
+            transform: translate(-50%);
+        }
+        #btnDown{
+            position: absolute;
+            bottom: 0%;
+            left: 50%;
+            transform: translate(-50%) rotate(180deg);
+        }
+        #btnLeft{
+            position: absolute;
+            left: 0%;
+            top: 35%;
+            transform: translate(-50%) rotate(-90deg);
+        }
+        #btnRight{
+            position: absolute;
+            right: -25%;
+            top: 35%;
+            transform: translate(-50%) rotate(90deg);
+        }
+        /* attack button */
+        #btnAttack{
+            border: 1px solid navy;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            width: 70px;
+            height: 70px;
+            background-color: rgb(181, 232, 255);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 40%;
+            cursor: pointer;
+        }
+        #btnAttack:active{
+            background-color: white;
+        }
+
+        .btnContainer button:active{
+            background-color: white;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <canvas id = "canvas"></canvas>
+    <div class = "btnContainer">
+        <button class = "btnMove" id = "btnUp">
+            <img src = "../Assets/btnUp.png" width = "40px" height = "40px" style = "margin-left: 1px;">
+        </button>
+        <button class = "btnMove" id = "btnDown">
+            <img src = "../Assets/btnUp.png" width = "40px" height = "40px" style = "margin-left: -1px;">
+        </button>
+        <button class = "btnMove" id = "btnLeft">
+            <img src = "../Assets/btnUp.png" width = "40px" height = "40px">
+        </button>
+        <button class = "btnMove" id = "btnRight">
+            <img src = "../Assets/btnUp.png" width = "40px" height = "40px">
+        </button>
+        <button id = "btnAttack">
+            <img src = "../Assets/btnAttack.png" width = "40px" height = "40px" style = "margin-top: 5px;">
+        </button>
+
+        </button>
+    </div>
+    <script src = "./Slash.js"></script>
+    <script src = "./collisions.js"></script>
+    <script src = "./Map.js"></script>
+    <script src = "./Enemy.js"></script>
+    <script src = "./Character.js"></script>
+    <script src = "./CollisionBlock.js"></script>
+    <script src = "./main.js"></script>
+    
+</body>
+</html>
